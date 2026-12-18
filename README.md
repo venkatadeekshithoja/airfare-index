@@ -136,6 +136,7 @@ The Amity Online submission documents are in `report/`:
 | `report/output/APIx_Project_Report_Full.pdf` (`.docx`, `.doc`) | Full version with data model, code excerpts and appendices |
 | `report/output/APIx_Extended_Abstract.pdf` (`.docx`, `.doc`) | Extended abstract, sections (a) to (f) |
 | `report/SUBMISSION_FORM.md` | Text for every portal field and an upload checklist |
+| `report/VIVA_ANSWERS.md` | Draft answers to the five viva questions |
 | `PROJECT_DETAILS.md` | Complete technical reference |
 
 The report follows the Amity guidelines (Times New Roman 12 pt, double spacing, 1-inch margins, APA running head, APA 6th references). Rebuild it with:

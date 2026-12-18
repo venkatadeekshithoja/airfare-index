@@ -138,7 +138,7 @@ This tab has no field for the **Extended Abstract** (`report/output/APIx_Extende
 
 ### 15. Save & Continue to Viva
 
-Click this only after all text fields are filled and all three files are uploaded. Once you continue, the viva questions open.
+Click this only after all text fields are filled and all three files are uploaded. Once you continue, the viva questions open. Answers for the five viva questions are in [VIVA_ANSWERS.md](VIVA_ANSWERS.md).
 
 ### 16. Read-only fields
 

@@ -1,0 +1,4 @@
+time_band,n,median_fare,vs_route_avg_pct
+Early (00-08),262,9126.0,2.11
+Day (08-17),100,6950.0,-0.97
+Evening (17-24),289,9216.0,-1.54

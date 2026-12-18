@@ -1,0 +1,7 @@
+step,rows
+raw_rows,2642
+after_missing,2642
+after_staleness,2642
+after_nonstop_check,2642
+outliers_flagged,0
+clean_rows,2642

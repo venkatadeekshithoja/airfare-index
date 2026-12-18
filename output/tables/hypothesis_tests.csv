@@ -1,0 +1,9 @@
+id,hypothesis,test,statistic,df,p_value,effect_size,n,groups,decision
+H1,H0: fares do not differ across advance-purchase windows,Kruskal-Wallis H,204.426,5.0,3.2102649766809e-42,epsilon^2 = 0.318,633,"['T+15', 'T+30', 'T+45', 'T+60', 'T+7', 'T+90']",Reject H0
+H1b,H0: no monotonic association between lead days and fare,Spearman rank correlation,-0.426,,4.003771064706778e-30,rho = -0.426,651,[],Reject H0
+H1c,H0: fares do not differ across windows (non-festive departures only),Kruskal-Wallis H,29.295,3.0,1.941854917964451e-06,epsilon^2 = 0.067,396,"['T+30', 'T+45', 'T+60', 'T+90']",Reject H0
+H2,H0: fares do not differ by departure day of week,Kruskal-Wallis H,9.981,6.0,0.1254489873831496,epsilon^2 = 0.006,651,"['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']",Fail to reject H0
+H3,H0: fares do not differ between carriers,Kruskal-Wallis H,120.516,3.0,5.97375422283431e-26,epsilon^2 = 0.182,648,"['Air India', 'Air India Express', 'Akasa Air', 'IndiGo']",Reject H0
+H4,H0: festive-period fares are not higher than other fares,Mann-Whitney U (one-sided),81587.0,,1.1250096475869586e-46,rank-biserial r = 0.675; median premium = 7.76%,651,"['festive', 'regular']",Reject H0
+H5,H0: fares do not differ by departure time of day,Kruskal-Wallis H,27.925,2.0,8.631071258324892e-07,epsilon^2 = 0.040,651,"['Early (00-08)', 'Day (08-17)', 'Evening (17-24)']",Reject H0
+H6,H0: re-observed fares show no systematic day-on-day change,Wilcoxon signed-rank,1491.0,,0.10223242999920493,98% of fares changed; median |change| = 2.0%; mean change = +0.25%,88,"['up', 'down']",Fail to reject H0

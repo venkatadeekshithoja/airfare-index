@@ -1,0 +1,933 @@
+{
+ "collected_on": "2026-12-18",
+ "base_month": "2027-01",
+ "lead_base_window": "T+30",
+ "routes": [
+  "DEL-BOM",
+  "DEL-BLR",
+  "BOM-BLR",
+  "DEL-CCU",
+  "BLR-HYD",
+  "DEL-MAA",
+  "DEL-HYD",
+  "BOM-HYD",
+  "BLR-CCU",
+  "BOM-MAA",
+  "BOM-DEL",
+  "BLR-DEL",
+  "BLR-BOM",
+  "CCU-DEL",
+  "HYD-BLR",
+  "MAA-DEL",
+  "HYD-DEL",
+  "HYD-BOM",
+  "CCU-BLR",
+  "MAA-BOM"
+ ],
+ "daily": [
+  {
+   "departure_date": "2026-12-18",
+   "index": 117.33,
+   "routes_priced": 5,
+   "n_quotes": 5,
+   "avg_fare": 12062.0
+  },
+  {
+   "departure_date": "2026-12-19",
+   "index": 119.25,
+   "routes_priced": 13,
+   "n_quotes": 13,
+   "avg_fare": 9508.0
+  },
+  {
+   "departure_date": "2026-12-20",
+   "index": 121.05,
+   "routes_priced": 9,
+   "n_quotes": 9,
+   "avg_fare": 11444.0
+  },
+  {
+   "departure_date": "2026-12-21",
+   "index": 109.9,
+   "routes_priced": 20,
+   "n_quotes": 20,
+   "avg_fare": 8527.0
+  },
+  {
+   "departure_date": "2026-12-22",
+   "index": 111.46,
+   "routes_priced": 20,
+   "n_quotes": 20,
+   "avg_fare": 8517.0
+  },
+  {
+   "departure_date": "2026-12-23",
+   "index": 117.88,
+   "routes_priced": 20,
+   "n_quotes": 20,
+   "avg_fare": 9011.0
+  },
+  {
+   "departure_date": "2026-12-24",
+   "index": 127.35,
+   "routes_priced": 20,
+   "n_quotes": 20,
+   "avg_fare": 9904.0
+  },
+  {
+   "departure_date": "2026-12-25",
+   "index": 117.07,
+   "routes_priced": 14,
+   "n_quotes": 14,
+   "avg_fare": 9384.0
+  },
+  {
+   "departure_date": "2026-12-26",
+   "index": 108.65,
+   "routes_priced": 20,
+   "n_quotes": 20,
+   "avg_fare": 8427.0
+  },
+  {
+   "departure_date": "2026-12-27",
+   "index": 108.9,
+   "routes_priced": 20,
+   "n_quotes": 20,
+   "avg_fare": 8282.0
+  },
+  {
+   "departure_date": "2026-12-28",
+   "index": 104.16,
+   "routes_priced": 12,
+   "n_quotes": 12,
+   "avg_fare": 8244.0
+  },
+  {
+   "departure_date": "2026-12-29",
+   "index": 101.55,
+   "routes_priced": 9,
+   "n_quotes": 9,
+   "avg_fare": 8162.0
+  },
+  {
+   "departure_date": "2026-12-30",
+   "index": 106.91,
+   "routes_priced": 8,
+   "n_quotes": 8,
+   "avg_fare": 9239.0
+  },
+  {
+   "departure_date": "2026-12-31",
+   "index": 103.47,
+   "routes_priced": 9,
+   "n_quotes": 9,
+   "avg_fare": 9057.0
+  },
+  {
+   "departure_date": "2027-01-01",
+   "index": 102.7,
+   "routes_priced": 12,
+   "n_quotes": 12,
+   "avg_fare": 9218.0
+  },
+  {
+   "departure_date": "2027-01-02",
+   "index": 113.89,
+   "routes_priced": 9,
+   "n_quotes": 9,
+   "avg_fare": 9888.0
+  },
+  {
+   "departure_date": "2027-01-03",
+   "index": 140.54,
+   "routes_priced": 10,
+   "n_quotes": 10,
+   "avg_fare": 12113.0
+  },
+  {
+   "departure_date": "2027-01-04",
+   "index": 109.97,
+   "routes_priced": 8,
+   "n_quotes": 8,
+   "avg_fare": 9316.0
+  },
+  {
+   "departure_date": "2027-01-05",
+   "index": 106.93,
+   "routes_priced": 8,
+   "n_quotes": 8,
+   "avg_fare": 8257.0
+  },
+  {
+   "departure_date": "2027-01-06",
+   "index": 97.45,
+   "routes_priced": 6,
+   "n_quotes": 6,
+   "avg_fare": 8532.0
+  },
+  {
+   "departure_date": "2027-01-07",
+   "index": 96.0,
+   "routes_priced": 8,
+   "n_quotes": 8,
+   "avg_fare": 7882.0
+  },
+  {
+   "departure_date": "2027-01-08",
+   "index": 102.24,
+   "routes_priced": 12,
+   "n_quotes": 12,
+   "avg_fare": 8780.0
+  },
+  {
+   "departure_date": "2027-01-09",
+   "index": 102.52,
+   "routes_priced": 10,
+   "n_quotes": 10,
+   "avg_fare": 8571.0
+  },
+  {
+   "departure_date": "2027-01-10",
+   "index": 97.57,
+   "routes_priced": 6,
+   "n_quotes": 6,
+   "avg_fare": 8518.0
+  },
+  {
+   "departure_date": "2027-01-11",
+   "index": 91.05,
+   "routes_priced": 7,
+   "n_quotes": 7,
+   "avg_fare": 7433.0
+  },
+  {
+   "departure_date": "2027-01-12",
+   "index": 98.49,
+   "routes_priced": 8,
+   "n_quotes": 8,
+   "avg_fare": 8670.0
+  },
+  {
+   "departure_date": "2027-01-13",
+   "index": 90.19,
+   "routes_priced": 7,
+   "n_quotes": 7,
+   "avg_fare": 7389.0
+  },
+  {
+   "departure_date": "2027-01-14",
+   "index": 95.47,
+   "routes_priced": 10,
+   "n_quotes": 10,
+   "avg_fare": 8211.0
+  },
+  {
+   "departure_date": "2027-01-15",
+   "index": 102.11,
+   "routes_priced": 7,
+   "n_quotes": 7,
+   "avg_fare": 8240.0
+  },
+  {
+   "departure_date": "2027-01-16",
+   "index": 98.37,
+   "routes_priced": 6,
+   "n_quotes": 6,
+   "avg_fare": 8549.0
+  },
+  {
+   "departure_date": "2027-01-17",
+   "index": 98.35,
+   "routes_priced": 5,
+   "n_quotes": 5,
+   "avg_fare": 7944.0
+  },
+  {
+   "departure_date": "2027-01-18",
+   "index": 98.0,
+   "routes_priced": 6,
+   "n_quotes": 6,
+   "avg_fare": 8169.0
+  },
+  {
+   "departure_date": "2027-01-19",
+   "index": 95.83,
+   "routes_priced": 6,
+   "n_quotes": 6,
+   "avg_fare": 8230.0
+  },
+  {
+   "departure_date": "2027-01-20",
+   "index": 93.05,
+   "routes_priced": 6,
+   "n_quotes": 6,
+   "avg_fare": 7521.0
+  },
+  {
+   "departure_date": "2027-01-21",
+   "index": 100.92,
+   "routes_priced": 8,
+   "n_quotes": 8,
+   "avg_fare": 7988.0
+  },
+  {
+   "departure_date": "2027-01-22",
+   "index": 98.3,
+   "routes_priced": 6,
+   "n_quotes": 6,
+   "avg_fare": 8336.0
+  },
+  {
+   "departure_date": "2027-01-23",
+   "index": 99.44,
+   "routes_priced": 4,
+   "n_quotes": 4,
+   "avg_fare": 7890.0
+  },
+  {
+   "departure_date": "2027-01-24",
+   "index": 96.48,
+   "routes_priced": 4,
+   "n_quotes": 4,
+   "avg_fare": 8133.0
+  },
+  {
+   "departure_date": "2027-01-25",
+   "index": 90.79,
+   "routes_priced": 6,
+   "n_quotes": 6,
+   "avg_fare": 7776.0
+  },
+  {
+   "departure_date": "2027-01-26",
+   "index": 98.08,
+   "routes_priced": 6,
+   "n_quotes": 6,
+   "avg_fare": 8648.0
+  },
+  {
+   "departure_date": "2027-01-27",
+   "index": 101.59,
+   "routes_priced": 9,
+   "n_quotes": 9,
+   "avg_fare": 7451.0
+  },
+  {
+   "departure_date": "2027-01-28",
+   "index": 97.98,
+   "routes_priced": 6,
+   "n_quotes": 6,
+   "avg_fare": 7763.0
+  },
+  {
+   "departure_date": "2027-01-29",
+   "index": 104.93,
+   "routes_priced": 4,
+   "n_quotes": 4,
+   "avg_fare": 7373.0
+  },
+  {
+   "departure_date": "2027-01-30",
+   "index": 90.86,
+   "routes_priced": 6,
+   "n_quotes": 6,
+   "avg_fare": 7159.0
+  },
+  {
+   "departure_date": "2027-01-31",
+   "index": 100.86,
+   "routes_priced": 6,
+   "n_quotes": 6,
+   "avg_fare": 9101.0
+  },
+  {
+   "departure_date": "2027-02-01",
+   "index": 104.35,
+   "routes_priced": 8,
+   "n_quotes": 8,
+   "avg_fare": 9355.0
+  },
+  {
+   "departure_date": "2027-02-02",
+   "index": 99.24,
+   "routes_priced": 6,
+   "n_quotes": 6,
+   "avg_fare": 9029.0
+  },
+  {
+   "departure_date": "2027-02-03",
+   "index": 100.44,
+   "routes_priced": 4,
+   "n_quotes": 4,
+   "avg_fare": 8369.0
+  },
+  {
+   "departure_date": "2027-02-04",
+   "index": 99.0,
+   "routes_priced": 4,
+   "n_quotes": 4,
+   "avg_fare": 8519.0
+  },
+  {
+   "departure_date": "2027-02-05",
+   "index": 99.9,
+   "routes_priced": 4,
+   "n_quotes": 4,
+   "avg_fare": 8039.0
+  },
+  {
+   "departure_date": "2027-02-06",
+   "index": 97.56,
+   "routes_priced": 6,
+   "n_quotes": 6,
+   "avg_fare": 7643.0
+  },
+  {
+   "departure_date": "2027-02-07",
+   "index": 99.94,
+   "routes_priced": 6,
+   "n_quotes": 6,
+   "avg_fare": 8579.0
+  },
+  {
+   "departure_date": "2027-02-08",
+   "index": 99.3,
+   "routes_priced": 8,
+   "n_quotes": 8,
+   "avg_fare": 8015.0
+  },
+  {
+   "departure_date": "2027-02-09",
+   "index": 102.77,
+   "routes_priced": 7,
+   "n_quotes": 7,
+   "avg_fare": 9002.0
+  },
+  {
+   "departure_date": "2027-02-10",
+   "index": 102.38,
+   "routes_priced": 8,
+   "n_quotes": 8,
+   "avg_fare": 8749.0
+  },
+  {
+   "departure_date": "2027-02-11",
+   "index": 99.53,
+   "routes_priced": 5,
+   "n_quotes": 5,
+   "avg_fare": 9140.0
+  },
+  {
+   "departure_date": "2027-02-12",
+   "index": 101.44,
+   "routes_priced": 4,
+   "n_quotes": 4,
+   "avg_fare": 9103.0
+  },
+  {
+   "departure_date": "2027-02-13",
+   "index": 102.27,
+   "routes_priced": 4,
+   "n_quotes": 4,
+   "avg_fare": 9073.0
+  },
+  {
+   "departure_date": "2027-02-14",
+   "index": 98.88,
+   "routes_priced": 5,
+   "n_quotes": 5,
+   "avg_fare": 8121.0
+  },
+  {
+   "departure_date": "2027-02-15",
+   "index": 100.39,
+   "routes_priced": 6,
+   "n_quotes": 6,
+   "avg_fare": 8667.0
+  },
+  {
+   "departure_date": "2027-02-16",
+   "index": 98.99,
+   "routes_priced": 4,
+   "n_quotes": 4,
+   "avg_fare": 7796.0
+  },
+  {
+   "departure_date": "2027-02-17",
+   "index": null,
+   "routes_priced": 2,
+   "n_quotes": 2,
+   "avg_fare": 7546.0
+  },
+  {
+   "departure_date": "2027-02-18",
+   "index": 103.46,
+   "routes_priced": 7,
+   "n_quotes": 7,
+   "avg_fare": 9639.0
+  },
+  {
+   "departure_date": "2027-02-19",
+   "index": 101.41,
+   "routes_priced": 5,
+   "n_quotes": 5,
+   "avg_fare": 8963.0
+  },
+  {
+   "departure_date": "2027-02-20",
+   "index": 100.11,
+   "routes_priced": 4,
+   "n_quotes": 4,
+   "avg_fare": 8878.0
+  },
+  {
+   "departure_date": "2027-02-21",
+   "index": 100.56,
+   "routes_priced": 5,
+   "n_quotes": 5,
+   "avg_fare": 8869.0
+  },
+  {
+   "departure_date": "2027-02-22",
+   "index": 99.48,
+   "routes_priced": 3,
+   "n_quotes": 3,
+   "avg_fare": 9455.0
+  },
+  {
+   "departure_date": "2027-02-23",
+   "index": 101.41,
+   "routes_priced": 3,
+   "n_quotes": 3,
+   "avg_fare": 8018.0
+  },
+  {
+   "departure_date": "2027-02-24",
+   "index": 98.99,
+   "routes_priced": 5,
+   "n_quotes": 5,
+   "avg_fare": 8261.0
+  },
+  {
+   "departure_date": "2027-02-25",
+   "index": 100.92,
+   "routes_priced": 5,
+   "n_quotes": 5,
+   "avg_fare": 8068.0
+  },
+  {
+   "departure_date": "2027-02-26",
+   "index": 102.44,
+   "routes_priced": 6,
+   "n_quotes": 6,
+   "avg_fare": 9020.0
+  },
+  {
+   "departure_date": "2027-02-27",
+   "index": 101.1,
+   "routes_priced": 8,
+   "n_quotes": 8,
+   "avg_fare": 7855.0
+  },
+  {
+   "departure_date": "2027-02-28",
+   "index": null,
+   "routes_priced": 2,
+   "n_quotes": 2,
+   "avg_fare": 7286.0
+  },
+  {
+   "departure_date": "2027-03-01",
+   "index": 106.59,
+   "routes_priced": 8,
+   "n_quotes": 8,
+   "avg_fare": 9202.0
+  },
+  {
+   "departure_date": "2027-03-02",
+   "index": 105.46,
+   "routes_priced": 5,
+   "n_quotes": 5,
+   "avg_fare": 10119.0
+  },
+  {
+   "departure_date": "2027-03-03",
+   "index": 104.02,
+   "routes_priced": 4,
+   "n_quotes": 4,
+   "avg_fare": 9221.0
+  },
+  {
+   "departure_date": "2027-03-04",
+   "index": 100.24,
+   "routes_priced": 3,
+   "n_quotes": 3,
+   "avg_fare": 9453.0
+  },
+  {
+   "departure_date": "2027-03-05",
+   "index": 94.12,
+   "routes_priced": 4,
+   "n_quotes": 4,
+   "avg_fare": 8001.0
+  },
+  {
+   "departure_date": "2027-03-06",
+   "index": 95.91,
+   "routes_priced": 5,
+   "n_quotes": 5,
+   "avg_fare": 8352.0
+  },
+  {
+   "departure_date": "2027-03-07",
+   "index": 103.74,
+   "routes_priced": 4,
+   "n_quotes": 4,
+   "avg_fare": 9984.0
+  },
+  {
+   "departure_date": "2027-03-08",
+   "index": 98.45,
+   "routes_priced": 4,
+   "n_quotes": 4,
+   "avg_fare": 7779.0
+  },
+  {
+   "departure_date": "2027-03-09",
+   "index": 101.32,
+   "routes_priced": 4,
+   "n_quotes": 4,
+   "avg_fare": 9618.0
+  },
+  {
+   "departure_date": "2027-03-10",
+   "index": 91.92,
+   "routes_priced": 6,
+   "n_quotes": 6,
+   "avg_fare": 8554.0
+  },
+  {
+   "departure_date": "2027-03-11",
+   "index": 93.52,
+   "routes_priced": 3,
+   "n_quotes": 3,
+   "avg_fare": 8465.0
+  },
+  {
+   "departure_date": "2027-03-12",
+   "index": null,
+   "routes_priced": 2,
+   "n_quotes": 2,
+   "avg_fare": 7866.0
+  },
+  {
+   "departure_date": "2027-03-13",
+   "index": 98.17,
+   "routes_priced": 3,
+   "n_quotes": 3,
+   "avg_fare": 8112.0
+  },
+  {
+   "departure_date": "2027-03-14",
+   "index": null,
+   "routes_priced": 2,
+   "n_quotes": 2,
+   "avg_fare": 9864.0
+  },
+  {
+   "departure_date": "2027-03-15",
+   "index": 94.04,
+   "routes_priced": 3,
+   "n_quotes": 3,
+   "avg_fare": 7946.0
+  },
+  {
+   "departure_date": "2027-03-16",
+   "index": 96.53,
+   "routes_priced": 3,
+   "n_quotes": 3,
+   "avg_fare": 7191.0
+  },
+  {
+   "departure_date": "2027-03-17",
+   "index": 103.25,
+   "routes_priced": 3,
+   "n_quotes": 3,
+   "avg_fare": 7418.0
+  },
+  {
+   "departure_date": "2027-03-18",
+   "index": 97.3,
+   "routes_priced": 4,
+   "n_quotes": 4,
+   "avg_fare": 8744.0
+  },
+  {
+   "departure_date": "2027-03-19",
+   "index": null,
+   "routes_priced": 1,
+   "n_quotes": 1,
+   "avg_fare": 10895.0
+  },
+  {
+   "departure_date": "2027-03-20",
+   "index": null,
+   "routes_priced": 2,
+   "n_quotes": 2,
+   "avg_fare": 7099.0
+  },
+  {
+   "departure_date": "2027-03-21",
+   "index": null,
+   "routes_priced": 2,
+   "n_quotes": 2,
+   "avg_fare": 9729.0
+  },
+  {
+   "departure_date": "2027-03-23",
+   "index": 92.5,
+   "routes_priced": 3,
+   "n_quotes": 3,
+   "avg_fare": 6992.0
+  },
+  {
+   "departure_date": "2027-03-24",
+   "index": null,
+   "routes_priced": 2,
+   "n_quotes": 2,
+   "avg_fare": 8309.0
+  },
+  {
+   "departure_date": "2027-03-25",
+   "index": null,
+   "routes_priced": 1,
+   "n_quotes": 1,
+   "avg_fare": 9730.0
+  },
+  {
+   "departure_date": "2027-03-26",
+   "index": null,
+   "routes_priced": 2,
+   "n_quotes": 2,
+   "avg_fare": 8776.0
+  },
+  {
+   "departure_date": "2027-03-27",
+   "index": null,
+   "routes_priced": 1,
+   "n_quotes": 1,
+   "avg_fare": 7515.0
+  },
+  {
+   "departure_date": "2027-03-28",
+   "index": null,
+   "routes_priced": 2,
+   "n_quotes": 2,
+   "avg_fare": 12611.0
+  }
+ ],
+ "weekly": [
+  {
+   "departure_week": "2026-12-14",
+   "index": 117.84,
+   "routes_priced": 15,
+   "n_quotes": 27,
+   "avg_fare": 10570.0
+  },
+  {
+   "departure_week": "2026-12-21",
+   "index": 113.14,
+   "routes_priced": 20,
+   "n_quotes": 134,
+   "avg_fare": 8825.0
+  },
+  {
+   "departure_week": "2026-12-28",
+   "index": 108.52,
+   "routes_priced": 18,
+   "n_quotes": 69,
+   "avg_fare": 9324.0
+  },
+  {
+   "departure_week": "2027-01-04",
+   "index": 101.86,
+   "routes_priced": 18,
+   "n_quotes": 58,
+   "avg_fare": 8559.0
+  },
+  {
+   "departure_week": "2027-01-11",
+   "index": 95.37,
+   "routes_priced": 16,
+   "n_quotes": 50,
+   "avg_fare": 8065.0
+  },
+  {
+   "departure_week": "2027-01-18",
+   "index": 97.24,
+   "routes_priced": 13,
+   "n_quotes": 40,
+   "avg_fare": 8034.0
+  },
+  {
+   "departure_week": "2027-01-25",
+   "index": 97.56,
+   "routes_priced": 15,
+   "n_quotes": 43,
+   "avg_fare": 7863.0
+  },
+  {
+   "departure_week": "2027-02-01",
+   "index": 100.0,
+   "routes_priced": 13,
+   "n_quotes": 38,
+   "avg_fare": 8561.0
+  },
+  {
+   "departure_week": "2027-02-08",
+   "index": 100.02,
+   "routes_priced": 12,
+   "n_quotes": 41,
+   "avg_fare": 8674.0
+  },
+  {
+   "departure_week": "2027-02-15",
+   "index": 100.42,
+   "routes_priced": 11,
+   "n_quotes": 33,
+   "avg_fare": 8779.0
+  },
+  {
+   "departure_week": "2027-02-22",
+   "index": 100.19,
+   "routes_priced": 12,
+   "n_quotes": 32,
+   "avg_fare": 8279.0
+  },
+  {
+   "departure_week": "2027-03-01",
+   "index": 102.16,
+   "routes_priced": 13,
+   "n_quotes": 33,
+   "avg_fare": 9159.0
+  },
+  {
+   "departure_week": "2027-03-08",
+   "index": 94.99,
+   "routes_priced": 8,
+   "n_quotes": 24,
+   "avg_fare": 8560.0
+  },
+  {
+   "departure_week": "2027-03-15",
+   "index": 99.29,
+   "routes_priced": 8,
+   "n_quotes": 18,
+   "avg_fare": 8112.0
+  },
+  {
+   "departure_week": "2027-03-22",
+   "index": 98.69,
+   "routes_priced": 6,
+   "n_quotes": 11,
+   "avg_fare": 8682.0
+  }
+ ],
+ "monthly": [
+  {
+   "departure_month": "2026-12",
+   "index": 111.32,
+   "routes_priced": 20,
+   "n_quotes": 199,
+   "avg_fare": 9002.0
+  },
+  {
+   "departure_month": "2027-01",
+   "index": 100.0,
+   "routes_priced": 19,
+   "n_quotes": 222,
+   "avg_fare": 8426.0
+  },
+  {
+   "departure_month": "2027-02",
+   "index": 99.6,
+   "routes_priced": 15,
+   "n_quotes": 144,
+   "avg_fare": 8579.0
+  },
+  {
+   "departure_month": "2027-03",
+   "index": 98.68,
+   "routes_priced": 14,
+   "n_quotes": 86,
+   "avg_fare": 8703.0
+  }
+ ],
+ "lead_time": [
+  {
+   "lead_window": "T+1",
+   "index": 114.86,
+   "routes_priced": 10,
+   "n_quotes": 18,
+   "avg_fare": 11071.0
+  },
+  {
+   "lead_window": "T+7",
+   "index": 117.03,
+   "routes_priced": 20,
+   "n_quotes": 138,
+   "avg_fare": 8750.0
+  },
+  {
+   "lead_window": "T+15",
+   "index": 108.98,
+   "routes_priced": 19,
+   "n_quotes": 98,
+   "avg_fare": 9142.0
+  },
+  {
+   "lead_window": "T+30",
+   "index": 100.0,
+   "routes_priced": 16,
+   "n_quotes": 110,
+   "avg_fare": 8384.0
+  },
+  {
+   "lead_window": "T+45",
+   "index": 101.26,
+   "routes_priced": 18,
+   "n_quotes": 90,
+   "avg_fare": 8042.0
+  },
+  {
+   "lead_window": "T+60",
+   "index": 102.96,
+   "routes_priced": 15,
+   "n_quotes": 109,
+   "avg_fare": 8753.0
+  },
+  {
+   "lead_window": "T+90",
+   "index": 101.11,
+   "routes_priced": 15,
+   "n_quotes": 88,
+   "avg_fare": 8521.0
+  }
+ ],
+ "collection_series": [
+  {
+   "collected_on": "2026-12-17",
+   "index": 100.0,
+   "routes_priced": 20,
+   "n_quotes": 321,
+   "avg_fare": 8810.0
+  },
+  {
+   "collected_on": "2026-12-18",
+   "index": 99.44,
+   "routes_priced": 20,
+   "n_quotes": 317,
+   "avg_fare": 8677.0
+  }
+ ]
+}

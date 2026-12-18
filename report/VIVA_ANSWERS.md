@@ -72,6 +72,23 @@ In the later stages, the development, data collection and analysis were mostly m
 
 ---
 
+## Viva preparation
+
+Like the Sentinel project's checklist, these are questions an examiner may ask in a follow-up viva. Be ready to answer them in your own words.
+
+1. **What problem does the project solve?** The CPI collects air fares by hand from a few outlets, but fares are sold online and change daily. APIx builds an index from online fare data, as asked by SIH problem statement 26056 (MoSPI).
+2. **Why did you not scrape MakeMyTrip or airline websites?** Their robots.txt files disallow search pages, or they block automated requests. The problem statement requires compliance with robots.txt and terms of service, so I used the official Travelpayouts Data API.
+3. **What exactly is one data point?** The lowest one-way economy fare (total, in INR, one adult) found for one route and one departure date, with carrier, flight, time, stops and the date it was observed.
+4. **What is the Time-Product Dummy (TPD) method, and why use it?** A regression of log fare on route effects and period effects. Not every route is priced every day; a simple average would rise just because an expensive route was quoted. TPD separates price change from route mix.
+5. **What is the difference between TPD and Jevons?** Jevons is the geometric mean of price relatives for routes priced in both periods (the CPI standard for elementary indices). TPD uses all data even when routes are missing. I used Jevons as a cross-check; both gave December about 111-112.
+6. **Why non-parametric tests?** Fares are right-skewed and not normally distributed, so rank-based tests (Kruskal-Wallis, Mann-Whitney U, Spearman, Wilcoxon) are more reliable than t-tests or ANOVA on raw fares.
+7. **What is a route-relative log fare?** Log fare minus the route's average log fare. It removes the effect of a route simply being expensive, so comparisons across routes are fair.
+8. **Why use a regression as well as the tests?** The factors overlap: in December the nearest departures are also holiday departures. The regression measures each factor while holding the others constant. For example, Akasa Air's raw 4.5% discount fell to an insignificant 1.8%.
+9. **What does p < 0.05 mean here?** If the null hypothesis were true, a difference this large would happen less than 5% of the time by chance, so I reject the null hypothesis.
+10. **What are the limitations?** Only two collection days; lowest fare per day only; cached observations; total fare without the tax breakdown; equal route weights; metro routes only; holiday and short-lead departures overlap.
+11. **How would you make it a real "real-time" index?** Run the collector daily (the script is included), build the collection-date series over at least 30 days, compare it with DGCA average fares, and use DGCA passenger weights.
+12. **How did you test the software?** 13 pytest unit tests, including synthetic data with known answers (if all fares rise 20%, the index must be exactly 120 even with missing routes), plus manual checks of the API and dashboard.
+
 ## Before final submission
 
 - Read the **Terms and Conditions**: if the project report is rejected, the viva answers are not evaluated, and the viva has to be answered again with the revised report.

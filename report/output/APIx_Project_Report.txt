@@ -1,0 +1,452 @@
+A PROJECT REPORT
+
+on
+
+APIx
+
+A Real-Time Airfare Price Index for India Using Online Fare Data
+
+Submitted in partial fulfillment of the requirements for the award of the degree of
+
+Bachelor of Computer Applications (BCA)
+
+Submitted by
+
+Oja Venkata Deekshith
+
+Enrollment Number: A9922524001075(el)
+
+Under the guidance of
+
+Pushpak Gadge, Remote Desktop Engineer
+
+Amity University Online
+
+December 2026
+
+Certificate
+
+This is to certify that the project report entitled “A Real-Time Airfare Price Index for India Using Online Fare Data”, submitted by Oja Venkata Deekshith (Enrollment Number: A9922524001075(el)) to Amity University Online in partial fulfillment of the requirements for the award of the degree of Bachelor of Computer Applications (BCA), is a record of bona fide project work carried out under my guidance and supervision.
+
+To the best of my knowledge, the work reported here has not been submitted, either in part or in full, to any other university or institution for the award of any degree or diploma.
+
+Name and designation: Pushpak Gadge, Remote Desktop Engineer
+
+Organization: HCL Technologies
+
+Date: 18 December 2026
+
+Declaration
+
+I, Oja Venkata Deekshith, hereby declare that the project report entitled “A Real-Time Airfare Price Index for India Using Online Fare Data” is a record of original project work that I carried out for the degree of Bachelor of Computer Applications (BCA) at Amity University Online.
+
+The software was designed, built and tested, and the data was collected and analyzed, as described in this report. Ideas, facts and figures taken from other sources are acknowledged in the list of references. Software development and writing tools, including AI-assisted tools, were used during this project, and this use is disclosed here in line with academic integrity guidelines.
+
+This report has not been submitted to any other university or institution for the award of any degree or diploma.
+
+Name: Oja Venkata Deekshith
+
+Enrollment Number: A9922524001075(el)
+
+Date: 18 December 2026
+
+Acknowledgement
+
+I thank my project guide, Pushpak Gadge, Remote Desktop Engineer, for the direction and constructive feedback that shaped this work. I am grateful to the faculty and staff of Amity University Online for the academic framework that made this project possible. Finally, I thank my family and friends for their encouragement.
+
+Oja Venkata Deekshith
+
+Abstract
+
+India’s Consumer Price Index (CPI) records air fares through manual price collection, although most domestic tickets are now sold online at prices that change daily. In response to Smart India Hackathon 2026 problem statement 26056 from the Ministry of Statistics and Programme Implementation, this project builds and evaluates a prototype Airfare Price Index (APIx) computed from online fare data.
+
+A Python system collects the lowest one-way economy fare for every departure date over the next four months on 20 routes linking Delhi, Mumbai, Bengaluru, Kolkata, Hyderabad and Chennai, using the official Travelpayouts Data API after a compliance review ruled out scraping travel websites. Fares are cleaned, classified and combined into daily, weekly and monthly indices with the weighted Time-Product Dummy method, which handles routes that are not priced every day.
+
+Two collection days in December 2026 yielded 2,642 quotes. In the latest 651 non-stop quotes, December departures cost 11.3% more than January departures, and fares within two weeks of departure are 5–17% higher than a month ahead. Booking window, carrier, departure time and the holiday period significantly affect fares; day of week does not. Fares for the same flight date changed in 98% of cases from one day to the next, without a systematic direction. The study shows that an index built from online data captures movements that manual collection misses, and delivers a working collector, index engine, dashboard and API.
+
+Keywords: consumer price index, airfare, web data, dynamic pricing, time-product dummy, price index, India, hypothesis testing.
+
+Chapter 1: Introduction
+
+1.1 Background
+
+The Consumer Price Index (CPI) compiled by the National Statistical Office (NSO) of the Ministry of Statistics and Programme Implementation (MoSPI) is India’s main measure of retail inflation. The Reserve Bank of India uses it as the target of its inflation-targeting framework.
+
+Air travel is one of the items in the CPI’s transport sub-group. Its prices are collected mainly by hand, from a small set of outlets and ticketing offices. Domestic airfares behave very differently: airlines use revenue-management systems that change prices continuously in response to remaining seats, time to departure, competitor fares and expected demand. The SIH problem statement notes that the same sector can vary by 200–400% within a single day, and that more than 90% of domestic tickets are now sold online through airline websites and online travel agencies (OTAs). A few manually collected quotes cannot represent what Indian travelers actually pay.
+
+1.2 Problem Statement
+
+Smart India Hackathon (SIH) 2026 problem statement 26056, published by MoSPI, asks for “a Real-time Airfare Price Index for India through Automated Web Scraping of Airline and Online Travel Aggregator Portals for Augmentation of the Consumer Price Index.” The expected solution includes a collection engine that respects robots.txt and terms of service, a cleaned database, an index for a basket of city pairs and advance-purchase windows (T+1 to T+45 days), and a dashboard with an API.
+
+This project treats the problem as both a software prototype and a research study.
+
+1.3 Objectives
+
+1.  To design an ethical, automated collector of domestic airfare quotes for a representative basket of routes and booking windows.
+2.  To clean and classify the quotes into an analysis-ready dataset with documented quality checks.
+3.  To construct daily, weekly and monthly Airfare Price Indices, and a lead-time index, using a method suitable for incomplete web data.
+4.  To test whether booking window, day of week, carrier, holiday period and departure time affect fares, and whether fares drift from day to day.
+5.  To present the results through a dashboard and an API that statistical users could consume.
+
+1.4 Research Questions
+
+- RQ1: How do fares change with the number of days between booking and departure?
+- RQ2: Do day of week, carrier, time of day and the holiday period affect fares?
+- RQ3: How volatile are fares for the same route and date from day to day?
+- RQ4: Is an index built from incomplete online fare data stable?
+
+1.5 Scope and Significance
+
+The study covers one-way economy fares for 20 directional routes between Delhi (DEL), Mumbai (BOM), Bengaluru (BLR), Kolkata (CCU), Hyderabad (HYD) and Chennai (MAA), for departures up to four months ahead, collected on 17 and 18 December 2026. International travel, premium cabins, ancillary charges and the fares of individual intermediaries are out of scope.
+
+The work offers official statisticians a reproducible method for an airfare index from online data.
+
+Chapter 2: Literature Review
+
+2.1 Measuring Airfares in a Consumer Price Index
+
+The international Consumer Price Index Manual (IMF, ILO, Eurostat, UNECE, OECD, & World Bank, 2020) sets out how statistical offices should define a basket, sample prices and aggregate them. At the lowest level, prices of similar items are combined into elementary indices, and the Manual recommends the Jevons index (the geometric mean of price relatives) for this purpose. Higher-level aggregates are then formed with expenditure weights.
+
+Airfares are difficult under this framework because the same “item,” a seat on a route on a given date, is sold at many different prices depending on when it is bought. The Manual’s guidance is that a price should represent what consumers actually pay, so a single fare taken from an office on one day per month will understate the variation consumers experience.
+
+2.2 Online Prices as a Data Source
+
+Cavallo (2013) collected daily online prices from large supermarkets in Latin America and showed that online data can reproduce official inflation in some countries and reveal problems in others; in Argentina the online index ran well above the official one. The Billion Prices Project (Cavallo & Rigobon, 2016) extended this approach to many countries and retailers, and showed that online prices are available at high frequency, cover the full set of products, and can be collected at low cost. For airfares, where nearly all sales are online, the online price is the transaction price.
+
+2.3 Index Methods for Incomplete Data
+
+A traditional fixed-basket index compares the same items in two periods. Web and scanner data rarely allow this, because items appear and disappear. In the airfare context, a route may have a quote on one departure date and none on the next. If the index simply averaged available prices, it would rise whenever an expensive route happened to be quoted, even though no price had changed.
+
+Multilateral methods solve this problem by using all periods together. Ivancic, Diewert and Fox (2011) showed that chained indices on scanner data can drift badly and adapted the GEKS method to remove this drift. The Time-Product Dummy (TPD) method regresses log prices on product and period dummies, so that each period effect is estimated after controlling for which products happen to be priced. Aizcorbe, Corrado and Doms (2003) showed that such time-dummy methods give the same result as matched-model indices when the panel is balanced. Diewert and Fox (2022) compared the main multilateral methods; TPD suits data without quantities, as here. Eurostat (2022) now provides official guidance on using these methods in the Harmonised Index of Consumer Prices.
+
+2.4 Airline Pricing Behavior
+
+A large literature explains why airfares vary so much. Borenstein and Rose (1994) documented substantial price dispersion on United States routes and linked it to competition and customer segmentation. Gaggero and Piga (2011) studied how fares change as the departure date approaches and related this intertemporal dispersion to market structure. Alderighi, Nicolini and Piga (2015) showed, for a low-cost airline, that fares respond both to the time remaining before departure and to the number of seats still available. Escobari (2012) found that airlines update prices as they learn about demand from advance sales.
+
+Together, these studies predict three patterns that this project can test: fares should rise as departure approaches, fares should be higher in periods of peak demand, and different carriers should price the same route differently.
+
+2.5 Research Gap
+
+Most evidence on airline pricing comes from the United States and Europe. None of the reviewed work builds a price index from online Indian fare data or tests the drivers of Indian fares within a framework designed for official statistics. This project fills that gap by combining index construction and hypothesis testing on the same dataset.
+
+Chapter 3: Research Methodology
+
+3.1 Research Design
+
+The study uses a descriptive design to construct the index and summarize fares, and a causal-comparative (ex post facto) design to test how observed factors such as booking window and carrier are associated with fares. Fares are observed rather than manipulated, so the tests identify associations.
+
+3.2 Population and Sampling
+
+The population is the set of domestic economy fares offered online to Indian consumers. A non-probability, purposive sample of routes was drawn: the ten city pairs connecting India’s six largest metropolitan airports, collected in both directions to give 20 routes. These include all six pairs named in the problem statement plus DEL-HYD, BOM-HYD, BLR-CCU and BOM-MAA. Within each route, the study takes a census of all departure dates over the next four months, giving up to one non-stop quote per route and date on each collection day.
+
+3.3 Data Source and Collection
+
+The problem statement requires collection that complies with each website’s robots.txt file and terms of service. Before choosing a source, the candidate websites were checked on 17 December 2026 (Table 3.1).
+
+  Source                                                     Finding                                                                Used
+  ---------------------------------------------------------- ---------------------------------------------------------------------- ------
+  MakeMyTrip, Goibibo, Cleartrip, Ixigo, EaseMyTrip, Yatra   robots.txt disallows search pages, or automated requests are refused   No
+  Google Flights                                             robots.txt disallows flight search; bot verification page              No
+  IndiGo, Air India, SpiceJet                                Refuse non-browser requests                                            No
+  Akasa Air                                                  Fares come from a private booking API                                  No
+  Travelpayouts (Aviasales) Data API                         Official, documented API with a free token                             Yes
+
+  : Table 3.1: Assessment of candidate fare data sources
+
+The Travelpayouts API was therefore used. For every route, the collector requests each of the next four departure months, once for non-stop flights only and once for any number of stops. Each response lists the lowest one-way economy fare for every departure date, with the airline, flight number, departure time, stops and the date the fare was observed. Requests are rate-limited and every raw response is archived. Data was collected on 17 and 18 December 2026.
+
+3.4 Data Preparation
+
+Quotes were stored in an SQLite database and processed by a cleaning pipeline that (1) removes records with missing fares or dates, (2) keeps only quotes observed within seven days of collection, (3) checks that every quote in the non-stop sample has zero stops, and (4) removes implausible values below 0.25 times or above 4 times the route median. Peaks of two to three times the median were kept as genuine dynamic pricing. No record failed these checks.
+
+Each quote was classified by lead days (departure minus observation date), booking window (T+1 = 0–3 days, T+7 = 4–10, T+15 = 11–22, T+30 = 23–37, T+45 = 38–52, T+60 = 53–75, T+90 = 76–120), weekday, time band (early before 08:00, day, evening after 17:00), carrier, distance and a festive flag for departures from 19 December 2026 to 4 January 2027. The analysis sample is the 651 non-stop quotes from the latest collection day, 18 December 2026.
+
+3.5 Hypotheses
+
+Pooled tests compare route-relative log fares (log fare minus the route’s mean log fare), so a route being expensive does not affect the comparison. Table 3.2 lists the null hypotheses; each alternative is that the stated difference exists.
+
+  ID    Null hypothesis (H0)                                           Test
+  ----- -------------------------------------------------------------- ----------------------------
+  H1    Fares do not differ across advance-purchase windows            Kruskal-Wallis H
+  H1b   There is no monotonic association between lead days and fare   Spearman rank correlation
+  H1c   H1 holds for non-festive departures only                       Kruskal-Wallis H
+  H2    Fares do not differ by departure day of week                   Kruskal-Wallis H
+  H3    Fares do not differ between carriers                           Kruskal-Wallis H
+  H4    Festive-period fares are not higher than other fares           Mann-Whitney U (one-sided)
+  H5    Fares do not differ by departure time of day                   Kruskal-Wallis H
+  H6    Re-observed fares show no systematic day-on-day change         Wilcoxon signed-rank
+
+  : Table 3.2: Study hypotheses and tests
+
+3.6 Statistical Techniques
+
+Fare distributions are right-skewed, so rank-based (non-parametric) tests were chosen. The Kruskal-Wallis test (Kruskal & Wallis, 1952) compares three or more groups, with epsilon-squared as the effect size. The Mann-Whitney U test (Mann & Whitney, 1947) compares two groups, with the rank-biserial correlation as the effect size. Spearman’s rank correlation (Spearman, 1904) measures monotonic association. The Wilcoxon signed-rank test (Wilcoxon, 1945) compares fares for the same route and date on consecutive days, using only re-observed fares. All tests use α = 0.05.
+
+Because the factors overlap (for example, the nearest departures are also holiday departures), a multivariate ordinary least squares (OLS) model was also estimated:
+
+    ln(fare) = route effects + booking window + weekday + carrier
+               + time band + festive + error
+
+The reference categories are the T+30 window, Tuesday, IndiGo and the day time band. Standard errors use the HC3 heteroskedasticity-consistent estimator (MacKinnon & White, 1985). A coefficient b translates into a fare effect of 100 × (e^b − 1) percent.
+
+3.7 Index Construction
+
+Because routes are not priced on every departure date, the index uses the weighted Time-Product Dummy method described in Section 2.3:
+
+    ln p(r,t) = a(r) + d(t) + e(r,t)
+    APIx(t)   = 100 × exp( d(t) − mean of d over the base period )
+
+Here a(r) is a route fixed effect and d(t) a period effect, estimated by weighted least squares. Each quote on route r receives the weight w(r) / n(r), where w(r) is the route’s basket weight and n(r) its number of quotes, so that every route counts according to its weight rather than how often it happens to be quoted. Route weights are equal because Directorate General of Civil Aviation (DGCA) city-pair passenger data was not available in machine-readable form; a distance-weighted index is a sensitivity check.
+
+The outputs are daily, weekly and monthly indices by departure date (January 2027 = 100), a lead-time index (T+30 = 100) and a collection-date series pricing departures 7–37 days ahead on each collection day. A matched-model Jevons index is a cross-check.
+
+Chapter 4: System Design and Implementation
+
+4.1 Architecture
+
+The prototype is a Python 3.12 application organized as a pipeline of independent modules (Figure 4.1). The collector writes raw responses and parsed quotes to storage; the build step cleans the data, computes the indices, runs the tests and renders every output.
+
+[Figure 4.1: System architecture of the APIx prototype]
+
+Figure 4.2 shows how the research steps map onto this pipeline, from defining the basket to publishing the results.
+
+[Figure 4.2: Research and data-processing workflow]
+
+4.2 Modules
+
+The code is split into single-purpose modules for configuration, collection, cleaning, index construction, statistics, reporting, the build pipeline and the API.
+
+4.3 Storage and Index Engine
+
+Quotes are stored in an SQLite database whose primary key makes collection idempotent: rerunning the collector on the same day replaces rather than duplicates rows. The observation date of each fare is parsed from the result link so that lead times can be computed. The index engine implements the weighted TPD regression directly in NumPy so that the weighting is explicit.
+
+4.4 Dashboard and API
+
+The build produces an HTML dashboard (Figure 4.3) with summary indicators, the indices, a route-by-week heatmap and the hypothesis tests. A FastAPI service (Figure 4.4) exposes the same series as JSON at /index/{series} so that other systems can consume the index directly.
+
+[Figure 4.3: Dashboard summary indicators]
+
+[Figure 4.4: Interactive documentation of the JSON API]
+
+4.5 Testing
+
+Thirteen automated unit tests (pytest) verify the parts of the system on which the results depend: the index calculations, the parsing of API responses and every cleaning rule. The index tests use synthetic data with known answers: if all fares rise by 20%, the index must read exactly 120 even when some routes are missing. All tests pass.
+
+Chapter 5: Data Analysis and Results
+
+5.1 Data Collected
+
+Table 5.1 summarizes the data pipeline. Across the two collection days and both samples, 2,642 quotes were collected and all passed the quality checks. The analysis sample contains the 651 non-stop quotes from 18 December 2026, covering all 20 routes and 100 departure dates from 18 December 2026 to 28 March 2027. IndiGo (236 quotes), Akasa Air (202), Air India (112) and Air India Express (98) account for almost all lowest fares. The median fare is INR 9,075.
+
+  Step                                                            Rows
+  --------------------------------------------------------------- -------
+  Raw quotes (2 collection days, non-stop and any-stop samples)   2,642
+  After removing missing values                                   2,642
+  After staleness filter (observed within 7 days)                 2,642
+  After non-stop consistency check                                2,642
+  Implausible fares removed (< 0.25x or > 4x route median)        0
+  Clean quotes                                                    2,642
+
+  : Table 5.1: Data preparation summary
+
+Fares follow distance only loosely: the long Chennai–Delhi routes are the most expensive (median about INR 11,300–11,900), while short Bengaluru–Hyderabad flights cost more than INR 11 per kilometer compared with about INR 5.3 on Bengaluru–Kolkata. Within routes, the highest fare is up to 2.25 times the lowest, confirming the dynamic pricing described in the problem statement.
+
+5.2 The Airfare Price Index
+
+Table 5.2 reports the monthly APIx by departure month. December departures are priced 11.3% above January (index 111.3), while February (99.6) and March (98.7) are close to January. The distance-weighted index, the matched Jevons index and the any-stop sample agree within about 1.5 points, so the result does not depend on weights, formula or the exclusion of connecting flights.
+
+  Departure month   APIx (TPD)   Distance-weighted   Matched Jevons   Any-stop sample   Routes priced
+  ----------------- ------------ ------------------- ---------------- ----------------- ---------------
+  Dec 2026          111.3        110.5               111.8            112.7             20
+  Jan 2027          100.0        100.0               100.0            100.0             19
+  Feb 2027          99.6         99.2                100.0            98.1              15
+  Mar 2027          98.7         98.4                98.6             97.1              14
+
+  : Table 5.2: Monthly Airfare Price Index by departure month (January 2027 = 100)
+
+The daily index (Figure 5.1) shows where the December premium comes from. It peaks at 140.5 on 3 January 2027, the main return day after the New Year holidays, and at 127.4 on 24 December, the start of the Christmas break. From mid-January it settles between about 90 and 105.
+
+[Figure 5.1: Daily Airfare Price Index by departure date (January 2027 = 100)]
+
+5.3 Lead Time
+
+The lead-time index (Table 5.3 and Figure 5.2) compares fares by booking window, with booking about a month ahead (T+30) as the base. Fares are 9–17% higher for departures within two weeks, and beyond 30 days they are 1–3% higher than at T+30 rather than lower. T+1 covers only ten routes, which is why it is slightly below T+7 here; the regression in Section 5.5 gives a steady gradient of +17.3% (T+1), +11.5% (T+7) and +5.0% (T+15).
+
+  Window   Lead days   Index   Routes priced   Quotes   Geo. mean fare (INR)
+  -------- ----------- ------- --------------- -------- ----------------------
+  T+1      0–3         114.9   10              18       11,071
+  T+7      4–10        117.0   20              138      8,750
+  T+15     11–22       109.0   19              98       9,142
+  T+30     23–37       100.0   16              110      8,384
+  T+45     38–52       101.3   18              90       8,042
+  T+60     53–75       103.0   15              109      8,753
+  T+90     76–120      101.1   15              88       8,521
+
+  : Table 5.3: Lead-time index by advance-purchase window (T+30 = 100)
+
+[Figure 5.2: Lead-time index by advance-purchase window (T+30 = 100)]
+
+5.4 Hypothesis Tests
+
+Table 5.4 reports the hypothesis tests on route-relative log fares.
+
+  ID    Test                         n     Statistic   p         Effect size                                                          Decision
+  ----- ---------------------------- ----- ----------- --------- -------------------------------------------------------------------- -------------------
+  H1    Kruskal-Wallis H             633   204.426     < 0.001   ε² = 0.318                                                           Reject H0
+  H1b   Spearman rank correlation    651   -0.426      < 0.001   ρ = -0.426                                                           Reject H0
+  H1c   Kruskal-Wallis H             396   29.295      < 0.001   ε² = 0.067                                                           Reject H0
+  H2    Kruskal-Wallis H             651   9.981       0.125     ε² = 0.006                                                           Fail to reject H0
+  H3    Kruskal-Wallis H             648   120.516     < 0.001   ε² = 0.182                                                           Reject H0
+  H4    Mann-Whitney U (one-sided)   651   81587.0     < 0.001   rank-biserial r = 0.675; median premium = 7.76%                      Reject H0
+  H5    Kruskal-Wallis H             651   27.925      < 0.001   ε² = 0.040                                                           Reject H0
+  H6    Wilcoxon signed-rank         88    1491.0      0.102     98% of fares changed; median |change| = 2.0%; mean change = +0.25%   Fail to reject H0
+
+  : Table 5.4: Results of hypothesis tests (α = 0.05)
+
+- H1 (booking window): rejected. Fares differ strongly by window (ε² = 0.318) and fall as lead time increases (ρ = −0.426), also for non-festive departures alone (H1c).
+- H2 (day of week): not rejected. Sunday is about 3% above the route average and Tuesday–Wednesday about 2% below, but not significantly.
+- H3 (carrier): rejected. Akasa Air’s lowest fares are 4.5% below the route average; the other carriers are 2–3% above.
+- H4 (festive period): rejected. Festive departures carry a median premium of 7.8% over other departures (r = 0.675).
+- H5 (time of day): rejected. Early departures are about 2% above the route average and evening departures 1.5% below.
+- H6 (day-on-day drift): not rejected. Of 88 re-observed fares, 98% changed price (median 2.0%), but 58 rose and 28 fell, and the mean change of +0.25% is not significant.
+
+5.5 Multivariate Model
+
+The single-factor tests do not show whether factors overlap. The OLS model (Table 5.5) explains 85.8% of the variance in log fares (adjusted R-squared = 0.850, n = 648). Holding route and the other factors constant:
+
+- Booking window remains the strongest factor: +17.3% for T+1, +11.5% for T+7 and +5.0% for T+15 relative to T+30. Windows beyond 30 days add only 1–3%.
+- The festive period adds 6.5% (p = 0.019).
+- Carriers differ jointly (ANOVA F = 5.34, p = 0.001), but only Air India Express is significantly above IndiGo (+3.7%, p = 0.049); Akasa Air’s raw discount shrinks to −1.8% and is not significant.
+- Time of day is no longer significant (ANOVA p = 0.057), so H5 mainly reflects which routes and carriers fly at each time.
+- No weekday effect is significant at the 5% level.
+
+  Term                Coefficient   SE       Effect on fare   p-value
+  ------------------- ------------- -------- ---------------- ---------
+  Window T+1          0.1595        0.0484   +17.3%           < 0.001
+  Window T+7          0.1085        0.0319   +11.5%           < 0.001
+  Window T+15         0.0483        0.0229   +5.0%            0.035
+  Window T+45         0.0107        0.0093   +1.1%            0.249
+  Window T+60         0.0274        0.0086   +2.8%            0.002
+  Window T+90         0.0172        0.0108   +1.7%            0.112
+  Monday              -0.0047       0.0128   -0.5%            0.712
+  Wednesday           -0.0056       0.0131   -0.6%            0.669
+  Thursday            0.0248        0.0149   +2.5%            0.096
+  Friday              0.0196        0.0148   +2.0%            0.186
+  Saturday            0.0007        0.0127   +0.1%            0.958
+  Sunday              0.0188        0.0162   +1.9%            0.247
+  Air India           0.0111        0.0118   +1.1%            0.345
+  Air India Express   0.0365        0.0186   +3.7%            0.049
+  Akasa Air           -0.0180       0.0134   -1.8%            0.181
+  Early departure     0.0099        0.0130   +1.0%            0.448
+  Evening departure   -0.0129       0.0121   -1.3%            0.287
+  Festive period      0.0628        0.0268   +6.5%            0.019
+
+  : Table 5.5: OLS model of log fare with route fixed effects and HC3 standard errors (reference: T+30, Tuesday, IndiGo, day departure)
+
+5.6 Change Over Time
+
+The collection-date series prices the basket for departures 7–37 days ahead on each collection day. Between 17 and 18 December 2026 it moved from 100 to 99.4 (Table 5.6). Two observations are not yet a trend, but they show how the index becomes a daily series as collection continues. Figure 5.3 shows that individual fares move in both directions every day.
+
+  Collection date   Index    Routes priced   Quotes   Geo. mean fare (INR)
+  ----------------- -------- --------------- -------- ----------------------
+  17 Dec 2026       100.00   20              321      8,810
+  18 Dec 2026       99.44    20              317      8,677
+
+  : Table 5.6: Collection-date series for departures 7–37 days ahead
+
+[Figure 5.3: Day-on-day change in fares observed on both collection days]
+
+Chapter 6: Discussion, Recommendations and Implications
+
+6.1 Interpretation of Findings
+
+The results answer the four research questions. For RQ1, fares rise steadily as departure approaches over the final two weeks, by about 17% in the last few days compared with booking a month ahead. This matches the revenue-management behavior described by Alderighi et al. (2015) and Escobari (2012). The absence of any further saving beyond 30 days suggests that Indian carriers set early fares close to a floor rather than offering deep discounts months ahead.
+
+For RQ2, the holiday period and carrier matter, while day of week does not. The festive premium of 6.5–7.8% and the peaks on 24 December and 3 January reflect concentrated holiday demand. The lack of a weekday effect contradicts the common belief that midweek flights are much cheaper. The carrier results show that raw comparisons can mislead: Akasa Air most often offers the lowest fare, but its advantage is small once route and date are held constant.
+
+For RQ3, 98% of re-observed fares changed within a day, but the movements cancel out on average. For RQ4, the index is stable across weights, formulas and samples, so a TPD index on online data is robust even when route coverage varies by day.
+
+6.2 Recommendations
+
+For MoSPI and the NSO:
+
+1.  Supplement manual collection with automated collection through licensed or official data interfaces.
+2.  Use a multilateral method such as TPD rather than a simple average, because daily route coverage is incomplete.
+3.  Price a fixed booking horizon (for example, 7–37 days ahead) each day, and publish the lead-time index alongside it.
+4.  Adopt DGCA city-pair passenger weights and extend the basket to non-metro routes.
+
+For travelers, booking about a month ahead captures nearly all of the available saving; booking within two weeks of departure, or for travel on the days around Christmas and New Year, costs noticeably more.
+
+6.3 Implications for Theory
+
+The findings extend evidence on airline dynamic pricing, which comes mostly from the United States and Europe, to the Indian domestic market. They confirm the rise in fares close to departure and the peak-demand premium, and suggest that in India the gradient is concentrated in the final two weeks. Methodologically, a Time-Product Dummy index, developed for scanner data, transfers well to airfares, where the “products” are routes.
+
+6.4 Implications for Practice
+
+For statistical practice, a small, transparent pipeline can collect, clean, index and publish airfare data at very low cost, and an official API meets the compliance requirements that rule out scraping most travel websites. The same design could cover other dynamically priced items such as tatkal rail fares, bus tickets and hotel rooms.
+
+Chapter 7: Conclusion and Future Work
+
+7.1 Conclusion
+
+This project built and evaluated a prototype Airfare Price Index for India in response to SIH problem statement 26056. All five objectives were met: an ethical collector, a documented cleaning pipeline, a weighted TPD index engine, tests of six hypotheses with a multivariate model, and a dashboard and JSON API supported by automated tests.
+
+The analysis shows that Indian domestic fares are driven mainly by route, booking window and the holiday calendar. December departures are 11.3% more expensive than January departures, last-minute bookings cost up to 17% more than bookings a month ahead, and individual fares change almost every day. Manual price collection cannot capture these movements, which supports an index based on online fare data.
+
+7.2 Limitations
+
+1.  Short collection period. Two collection days mainly compare future departure dates, not change over calendar time; the problem statement’s 30-day back-test against DGCA fares needs 30 days of collection.
+2.  Lowest fare only. The API reports the cheapest fare found per route and date, not every flight or fare class, so the index tracks the lowest available fare.
+3.  Cached observations. Fares come from recent user searches, so less-searched routes have fewer dates.
+4.  Total fare only. Taxes and fees cannot be separated from the base fare.
+5.  Equal weights and a metro-only basket.
+6.  Overlap of factors. In a short sample, the nearest departures are also holiday departures; the regression reduces but cannot fully remove this overlap.
+
+7.3 Future Work
+
+- Run the collector daily (a scheduler script is included) to build a continuous series and perform the 30-day back-test against DGCA data.
+- Obtain a licensed feed from airlines or travel platforms covering every fare class and the tax breakdown.
+- Introduce DGCA passenger weights and tier-2 and tier-3 routes.
+- Add seasonal adjustment once a year of data is available, and deploy the dashboard and API publicly.
+
+References
+
+Aizcorbe, A., Corrado, C., & Doms, M. (2003). When do matched-model and hedonic techniques yield similar measures? (Working Paper No. 2003-14). San Francisco, CA: Federal Reserve Bank of San Francisco.
+
+Alderighi, M., Nicolini, M., & Piga, C. A. (2015). Combined effects of capacity and time on fares: Insights from the yield management of a low-cost airline. The Review of Economics and Statistics, 97(4), 900–915.
+
+Borenstein, S., & Rose, N. L. (1994). Competition and price dispersion in the U.S. airline industry. Journal of Political Economy, 102(4), 653–683.
+
+Cavallo, A. (2013). Online and official price indexes: Measuring Argentina’s inflation. Journal of Monetary Economics, 60(2), 152–165.
+
+Cavallo, A., & Rigobon, R. (2016). The Billion Prices Project: Using online prices for measurement and research. Journal of Economic Perspectives, 30(2), 151–178.
+
+Diewert, W. E., & Fox, K. J. (2022). Substitution bias in multilateral methods for CPI construction. Journal of Business & Economic Statistics, 40(1), 355–369.
+
+Directorate General of Civil Aviation. (n.d.). Domestic traffic data. Retrieved December 17, 2026, from https://www.dgca.gov.in
+
+Escobari, D. (2012). Dynamic pricing, advance sales and aggregate demand learning in airlines. The Journal of Industrial Economics, 60(4), 697–724.
+
+Eurostat. (2022). Guide on multilateral methods in the Harmonised Index of Consumer Prices. Luxembourg: Publications Office of the European Union.
+
+Gaggero, A. A., & Piga, C. A. (2011). Airline market power and intertemporal price dispersion. The Journal of Industrial Economics, 59(4), 552–577.
+
+IMF, ILO, Eurostat, UNECE, OECD, & World Bank. (2020). Consumer price index manual: Concepts and methods. Washington, DC: International Monetary Fund.
+
+Ivancic, L., Diewert, W. E., & Fox, K. J. (2011). Scanner data, time aggregation and the construction of price indexes. Journal of Econometrics, 161(1), 24–35.
+
+Koster, M., Illyes, G., Zeller, H., & Sassman, L. (2022). Robots Exclusion Protocol (RFC 9309). Internet Engineering Task Force. Retrieved from https://www.rfc-editor.org/rfc/rfc9309
+
+Kruskal, W. H., & Wallis, W. A. (1952). Use of ranks in one-criterion variance analysis. Journal of the American Statistical Association, 47(260), 583–621.
+
+MacKinnon, J. G., & White, H. (1985). Some heteroskedasticity-consistent covariance matrix estimators with improved finite sample properties. Journal of Econometrics, 29(3), 305–325.
+
+Mann, H. B., & Whitney, D. R. (1947). On a test of whether one of two random variables is stochastically larger than the other. The Annals of Mathematical Statistics, 18(1), 50–60.
+
+Ministry of Education’s Innovation Cell. (2026). Smart India Hackathon 2026: Problem statements (Problem statement ID 26056). Retrieved December 17, 2026, from https://www.sih.gov.in/sih2026PS
+
+Spearman, C. (1904). The proof and measurement of association between two things. The American Journal of Psychology, 15(1), 72–101.
+
+Travelpayouts. (n.d.). Aviasales Data API. Retrieved December 17, 2026, from https://www.travelpayouts.com
+
+Wilcoxon, F. (1945). Individual comparisons by ranking methods. Biometrics Bulletin, 1(6), 80–83.

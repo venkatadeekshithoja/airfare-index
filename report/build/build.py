@@ -585,6 +585,10 @@ def main() -> None:
         print(f"{name}: {pages} pages, {words:,} words, {chars:,} characters, PDF {size:.2f} MB")
         if not full and chars > PORTAL_CHAR_LIMIT:
             print(f"  WARNING: portal report exceeds {PORTAL_CHAR_LIMIT:,} characters")
+        if not full:
+            # Plain text for pasting into a plagiarism checker.
+            text = pandoc(["-f", "markdown", "-t", "plain", "--wrap=none"], front + "\n\n" + rest)
+            (OUT / f"{name}.txt").write_text(re.sub(r"\n{3,}", "\n\n", text))
 
     build_extended_abstract(renumber_sections(variant(rest_src, False)))
     (BUILD / "report.html").unlink(missing_ok=True)

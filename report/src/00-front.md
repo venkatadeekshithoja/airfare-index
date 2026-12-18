@@ -56,10 +56,6 @@ This is to certify that the project report entitled **"{{TITLE}}"**, submitted b
 
 To the best of my knowledge, the work reported here has not been submitted, either in part or in full, to any other university or institution for the award of any degree or diploma.
 
-&nbsp;
-
-Signature: ______________________
-
 Name and designation: {{GUIDE}}
 
 Organization: {{ORG}}
@@ -73,10 +69,6 @@ I, **{{STUDENT}}**, hereby declare that the project report entitled **"{{TITLE}}
 The software was designed, built and tested, and the data was collected and analyzed, as described in this report. Ideas, facts and figures taken from other sources are acknowledged in the list of references. Software development and writing tools, including AI-assisted tools, were used during this project, and this use is disclosed here in line with academic integrity guidelines.
 
 This report has not been submitted to any other university or institution for the award of any degree or diploma.
-
-&nbsp;
-
-Signature: ______________________
 
 Name: {{STUDENT}}
 

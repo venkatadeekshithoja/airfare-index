@@ -95,7 +95,9 @@ The detailed version is `APIx_Project_Report_Full.pdf` (1.7 MB). The `.doc` copi
 
 Enrollment number for the report: **A9922524001075(el)**.
 
-The certificate and declaration contain signature lines and are dated **18 December 2026**; sign them (or confirm whether unsigned copies are accepted) before uploading. That date is not the portal's submission date.
+The certificate and declaration have no signature lines and are dated **18 December 2026**; confirm whether the university needs signed copies. That date is not the portal's submission date.
+
+For the plagiarism check, paste the text from `output/APIx_Project_Report.txt`, which matches the portal report.
 
 The guidelines also ask for a word count of 15,000–30,000 words for the complete project work. The full report is about 8,100 words and the portal report about 5,500 words, so confirm the required length with the university before final submission.
 
